@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ferrari Store - Merchandise</title>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        /* HEADER */
+        header {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 5px solid #dc0000;
+        }
+
+        .logo-text {
+            color: #ffcc00;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            margin-bottom: 5px;
+        }
+
+        header h1 {
+            font-size: clamp(28px, 5vw, 45px);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #ccc;
+            margin-top: 8px;
+        }
+
+        /* NAVIGASI */
+        nav {
+            background-color: #d40000;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            display: block;
+            padding: 15px 22px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: #111;
+            color: #ffcc00;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 420px;
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.65),
+                    rgba(0, 0, 0, 0.55)
+                ),
+                url("noww.jpg") center 55% / cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h2 {
+            font-size: clamp(30px, 6vw, 52px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 span {
+            color: #ffcc00;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #eee;
+            margin-bottom: 28px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: #d40000;
+            color: white;
+            padding: 12px 26px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background: #ffcc00;
+            color: #111;
+            transform: translateY(-2px);
+        }
+
+        /* KONTEN */
+        .container {
+            max-width: 1150px;
+            width: 90%;
+            margin: 55px auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .subtitle {
+            color: #d40000;
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(25px, 4vw, 35px);
+            margin: 8px 0;
+            color: #151515;
+        }
+
+        .section-heading p {
+            color: #666;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .red-line {
+            width: 65px;
+            height: 4px;
+            background: #d40000;
+            margin: 15px auto 0;
+            border-radius: 5px;
+        }
+
+        /* KARTU PRODUK */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            border-top: 4px solid #d40000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-visual {
+            height: 175px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f1f1;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-visual span {
+            font-size: 75px;
+        }
+
+        .product-info {
+            padding: 23px;
+        }
+
+        .product-category {
+            display: inline-block;
+            background: #fff0f0;
+            color: #c40000;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .product-info h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+            color: #171717;
+        }
+
+        .product-info p {
+            color: #555;
+            font-size: 14px;
+            min-height: 72px;
+        }
+
+        .product-price {
+            color: #d40000;
+            font-size: 19px;
+            font-weight: bold;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #eee;
+        }
+
+        .price-note {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        /* PENUTUP */
+        .quote-section {
+            background: #171717;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            border-top: 5px solid #d40000;
+        }
+
+        .quote-section h2 {
+            color: #ffcc00;
+            font-size: clamp(23px, 4vw, 32px);
+            margin-bottom: 12px;
+        }
+
+        .quote-section p {
+            max-width: 700px;
+            margin: auto;
+            color: #ddd;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0c0c0c;
+            color: #bbb;
+            text-align: center;
+            padding: 22px 15px;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* RESPONSIVE TABLET DAN HP */
+        @media (max-width: 900px) {
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            nav a {
+                text-align: center;
+                padding: 12px 5px;
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 350px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .container {
+                margin: 40px auto;
+            }
+
+            .product-info {
+                padding: 18px;
+            }
+
+            .product-info h3 {
+                font-size: 17px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            nav ul {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                min-height: 320px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-visual {
+                height: 160px;
+            }
+
+            .product-info p {
+                min-height: auto;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-text">SCUDERIA FERRARI</div>
+        <h1>Ferrari Store</h1>
+        <p>Merchandise, gaya hidup, dan koleksi ikonik Ferrari</p>
+    </header>
+
+    <!-- NAVIGASI -->
+    <nav aria-label="Navigasi utama">
+        <ul>
+            <li>
+                <a href="Deskripsi.html">DESKRIPSI</a>
+            </li>
+            <li>
+                <a href="Sejarah.html">SEJARAH</a>
+            </li>
+            <li>
+                <a href="Kategori.html">KATEGORI</a>
+            </li>
+            <li>
+                <a href="Merchandise &amp; Toko.html"
+                   class="active"
+                   aria-current="page">MERCHANDISE</a>
+            </li>
+            <li>
+                <a href="Gambar.html">GAMBAR</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Discover Ferrari <span>Collection</span></h2>
+
+            <p>
+                Temukan koleksi merchandise bertema Ferrari,
+                mulai dari pakaian, aksesori, hingga miniatur
+                mobil sport yang ikonik.
+            </p>
+
+            <a href="#produk" class="hero-button">
+                Jelajahi Koleksi
+            </a>
+        </div>
+    </section>
+
+    <!-- KATALOG PRODUK -->
+    <main class="container" id="produk">
+
+        <div class="section-heading">
+            <div class="subtitle">Ferrari Lifestyle</div>
+
+            <h2>Koleksi Merchandise</h2>
+
+            <p>
+                Jelajahi beragam produk bertema Ferrari yang
+                memadukan gaya sporty, desain elegan, dan
+                semangat dunia balap.
+            </p>
+
+            <div class="red-line"></div>
+        </div>
+
+        <div class="product-grid">
+
+            <!-- PRODUK 1 -->
+            <article class="product-card">
+                <div class="product-visual">
+                    <span aria-hidden="true"></span>
+                    <img src="jket.jpg" height="150px" width="200px;">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">APPAREL</span>
+
+                    <h3>Jaket Balap Scuderia</h3>
+
+                    <p>
+                        Jaket bergaya balap dengan desain sporty
+                        yang cocok untuk penggemar otomotif.
+                    </p>
+
+                    <div class="product-price">Rp 2.500.000</div>
+                </div>
+            </article>
+
+            <!-- PRODUK 2 -->
+            <article class="product-card">
+                <div class="product-visual">
+                    <span aria-hidden="true"></span>
+                     <img src="tpi.jpg" height="150px" width="200px;">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">AKSESORI</span>
+
+                    <h3>Topi Ferrari</h3>
+
+                    <p>
+                        Topi bergaya baseball dengan tampilan
+                        sporty untuk melengkapi gaya sehari-hari.
+                    </p>
+
+                    <div class="product-price">Rp 650.000</div>
+                </div>
+            </article>
+
+            <!-- PRODUK 3 -->
+            <article class="product-card">
+                <div class="product-visual">
+                    <span aria-hidden="true"></span>
+                    <img src="jm.webp" height="150px" width="200px;">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">GAYA HIDUP</span>
+
+                    <h3>Jam Tangan Chronograph</h3>
+
+                    <p>
+                        Jam tangan bergaya modern dengan sentuhan
+                        desain yang terinspirasi dunia otomotif.
+                    </p>
+
+                    <div class="product-price">Rp 5.800.000</div>
+                </div>
+            </article>
+
+            <!-- PRODUK 4 -->
+            <article class="product-card">
+                <div class="product-visual">
+                    <span aria-hidden="true"></span>
+                    <img src="mniatur.jpg" height="150px" width="200px;">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">KOLEKSI</span>
+
+                    <h3>Miniatur Diecast SF90</h3>
+
+                    <p>
+                        Miniatur mobil sport untuk koleksi pribadi
+                        para penggemar kendaraan Ferrari.
+                    </p>
+
+                    <div class="product-price">Rp 1.900.000</div>
+                </div>
+            </article>
+
+            <!-- PRODUK 5 -->
+            <article class="product-card">
+                <div class="product-visual">
+                    <span aria-hidden="true"></span>
+                    <img src="ts.jpg" height="150px" width="200px;">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">PERLENGKAPAN</span>
+
+                    <h3>Tas Ransel Ferrari</h3>
+
+                    <p>
+                        Tas bergaya sporty yang dapat digunakan
+                        untuk sekolah, bekerja, maupun bepergian.
+                    </p>
+
+                    <div class="product-price">Rp 1.200.000</div>
+                </div>
+            </article>
+
+            <!-- PRODUK 6 -->
+            <article class="product-card">
+                <div class="product-visual">
+                    <span aria-hidden="true"></span>
+                    <img src="bjuu.jpg" height="150px" width="200px;">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">FASHION</span>
+
+                    <h3>Kaos Motorsport</h3>
+
+                    <p>
+                        Kaos kasual bertema motorsport untuk
+                        menampilkan gaya yang terinspirasi
+                        semangat balap.
+                    </p>
+
+                    <div class="product-price">Rp 450.000</div>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="price-note">
+            * Harga merupakan estimasi untuk keperluan tugas
+            dan bukan harga resmi yang telah diverifikasi.
+            Harga sebenarnya dapat berbeda.
+        </p>
+
+    </main>
+
+    <!-- PENUTUP -->
+    <section class="quote-section">
+        <h2>Passion. Performance. Innovation.</h2>
+
+        <p>
+            Ferrari bukan hanya tentang kecepatan, tetapi juga
+            tentang gaya, desain, dan semangat yang menginspirasi
+            penggemar otomotif di seluruh dunia.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            NAMA: <strong>ANDINI LAORA RENSYAH</strong>
+            &nbsp; | &nbsp;
+            NPM: <strong>2657201013</strong>
+        </p>
+
+        <p>&copy; 2026 Website Ferrari Store</p>
+    </footer>
+
+</body>
+</html>

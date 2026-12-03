@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sejarah Website Ferrari</title>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        /* HEADER */
+        header {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 5px solid #dc0000;
+        }
+
+        .logo-text {
+            color: #ffcc00;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            margin-bottom: 5px;
+        }
+
+        header h1 {
+            font-size: clamp(28px, 5vw, 45px);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #ccc;
+            margin-top: 8px;
+        }
+
+        /* NAVIGASI */
+        nav {
+            background-color: #d40000;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            display: block;
+            padding: 15px 22px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: #111;
+            color: #ffcc00;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 420px;
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.65),
+                    rgba(0, 0, 0, 0.55)
+                ),
+                url("noww.jpg") center 55% / cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h2 {
+            font-size: clamp(30px, 6vw, 52px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 span {
+            color: #ffcc00;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #eee;
+            margin-bottom: 28px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: #d40000;
+            color: white;
+            padding: 12px 26px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background: #ffcc00;
+            color: #111;
+            transform: translateY(-2px);
+        }
+
+        /* KONTEN */
+        .container {
+            max-width: 1150px;
+            width: 90%;
+            margin: 55px auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading .subtitle {
+            color: #d40000;
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(25px, 4vw, 35px);
+            margin: 8px 0;
+            color: #151515;
+        }
+
+        .section-heading p {
+            color: #666;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .red-line {
+            width: 65px;
+            height: 4px;
+            background: #d40000;
+            margin: 15px auto 0;
+            border-radius: 5px;
+        }
+
+        /* KARTU SEJARAH */
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .history-card {
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+            border-top: 4px solid #d40000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .history-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+        }
+
+        .history-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background: #d40000;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        .history-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #171717;
+        }
+
+        .technology {
+            display: inline-block;
+            background: #fff0f0;
+            color: #c40000;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+
+        .history-card p {
+            color: #555;
+            font-size: 15px;
+        }
+
+        /* BAGIAN PENUTUP */
+        .quote-section {
+            background: #171717;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            border-top: 5px solid #d40000;
+        }
+
+        .quote-section h2 {
+            color: #ffcc00;
+            font-size: clamp(23px, 4vw, 32px);
+            margin-bottom: 12px;
+        }
+
+        .quote-section p {
+            max-width: 700px;
+            margin: auto;
+            color: #ddd;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0c0c0c;
+            color: #bbb;
+            text-align: center;
+            padding: 22px 15px;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* RESPONSIVE TABLET DAN HP */
+        @media (max-width: 768px) {
+            nav ul {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            nav a {
+                text-align: center;
+                padding: 12px 5px;
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 350px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .container {
+                margin: 40px auto;
+            }
+
+            .history-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .history-card {
+                padding: 23px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            nav ul {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                min-height: 320px;
+            }
+
+            .history-card h3 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-text">SCUDERIA FERRARI</div>
+        <h1>Sejarah Ferrari</h1>
+        <p>Teknologi, desain, dan evolusi website dari masa ke masa</p>
+    </header>
+
+    <!-- NAVIGASI -->
+    <nav>
+        <ul>
+            <li>
+                <a href="Deskripsi.html">DESKRIPSI</a>
+            </li>
+            <li>
+                <a href="Sejarah.html">SEJARAH</a>
+            </li>
+            <li>
+                <a href="Kategori.html">KATEGORI</a>
+            </li>
+            <li>
+                <a href="Merchandise & Toko.html">MERCHANDISE</a>
+            </li>
+            <li>
+                <a href="Gambar.html">GAMBAR</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Evolusi Website <span>Ferrari</span></h2>
+
+            <p>
+                Menelusuri perkembangan teknologi web Ferrari,
+                dari halaman HTML sederhana hingga pengalaman
+                digital modern yang interaktif.
+            </p>
+
+            <a href="#sejarah" class="hero-button">
+                Jelajahi Sejarah
+            </a>
+        </div>
+    </section>
+
+    <!-- SEJARAH -->
+    <main class="container" id="sejarah">
+
+        <div class="section-heading">
+            <div class="subtitle">Perjalanan Digital</div>
+            <h2>Perkembangan Teknologi Web</h2>
+
+            <p>
+                Perubahan teknologi web telah menghadirkan
+                pengalaman digital yang semakin menarik,
+                cepat, dan responsif.
+            </p>
+
+            <div class="red-line"></div>
+        </div>
+
+        <div class="history-grid">
+
+            <!-- ERA 1 -->
+            <article class="history-card">
+                <div class="history-number">01</div>
+
+                <h3>Era Awal Internet</h3>
+
+                <div class="technology">
+                    HTML 2.0 / 3.2
+                </div>
+
+                <p>
+                    Pada era 1990-an akhir, website umumnya
+                    memiliki tampilan sederhana dengan teks,
+                    tautan, dan tabel. Gambar berukuran kecil
+                    digunakan agar halaman dapat dimuat melalui
+                    koneksi internet yang lambat.
+                </p>
+            </article>
+
+            <!-- ERA 2 -->
+            <article class="history-card">
+                <div class="history-number">02</div>
+
+                <h3>Era Milenium</h3>
+
+                <div class="technology">
+                    HTML 4.01 & Flash
+                </div>
+
+                <p>
+                    Pada awal 2000-an, teknologi multimedia
+                    seperti Flash memungkinkan animasi,
+                    transisi, dan elemen interaktif.
+                    Website otomotif mulai menghadirkan
+                    pengalaman visual yang lebih dinamis.
+                </p>
+            </article>
+
+            <!-- ERA 3 -->
+            <article class="history-card">
+                <div class="history-number">03</div>
+
+                <h3>Era Web Modern Awal</h3>
+
+                <div class="technology">
+                    XHTML & CSS
+                </div>
+
+                <p>
+                    Pada akhir 2000-an, penggunaan CSS
+                    membantu memisahkan struktur HTML
+                    dari desain visual. Tata letak menjadi
+                    lebih teratur, sementara galeri foto
+                    dan konten semakin mudah ditampilkan.
+                </p>
+            </article>
+
+            <!-- ERA 4 -->
+            <article class="history-card">
+                <div class="history-number">04</div>
+
+                <h3>Era Website Responsif</h3>
+
+                <div class="technology">
+                    HTML5 & CSS3
+                </div>
+
+                <p>
+                    Pada 2010-an, HTML5, CSS3, dan media
+                    queries membantu website menyesuaikan
+                    tampilannya dengan layar komputer,
+                    tablet, dan smartphone.
+                </p>
+            </article>
+
+            <!-- ERA 5 -->
+            <article class="history-card">
+                <div class="history-number">05</div>
+
+                <h3>Era Digital Modern</h3>
+
+                <div class="technology">
+                    JavaScript Modern
+                </div>
+
+                <p>
+                    Pada 2020-an hingga sekarang, teknologi
+                    web mendukung animasi halus, video,
+                    konfigurator kendaraan, dan pengalaman
+                    interaktif. Fitur yang tersedia bergantung
+                    pada implementasi masing-masing website.
+                </p>
+            </article>
+
+            <!-- ERA 6 -->
+            <article class="history-card">
+                <div class="history-number">06</div>
+
+                <h3>Masa Depan Website</h3>
+
+                <div class="technology">
+                    Web 3D & AI
+                </div>
+
+                <p>
+                    Perkembangan WebGL, WebGPU, dan kecerdasan
+                    buatan membuka peluang untuk menghadirkan
+                    visualisasi kendaraan tiga dimensi,
+                    personalisasi konten, serta pengalaman
+                    digital yang semakin imersif.
+                </p>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- PENUTUP -->
+    <section class="quote-section">
+        <h2>Passion. Performance. Innovation.</h2>
+
+        <p>
+            Ferrari bukan hanya tentang kecepatan di lintasan,
+            tetapi juga tentang bagaimana teknologi dan desain
+            berkembang untuk memberikan pengalaman yang lebih baik.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            NAMA: <strong>ANDINI LAORA RENSYAH</strong>
+            &nbsp; | &nbsp;
+            NPM: <strong>2657201013</strong>
+        </p>
+
+        <p>&copy; 2026 Website Sejarah Ferrari</p>
+    </footer>
+
+</body>
+</html>

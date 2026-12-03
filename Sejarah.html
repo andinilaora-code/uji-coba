@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sejarah Website Ferrari</title>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        /* HEADER */
+        header {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 5px solid #dc0000;
+        }
+
+        .logo-text {
+            color: #ffcc00;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            margin-bottom: 5px;
+        }
+
+        header h1 {
+            font-size: clamp(28px, 5vw, 45px);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #ccc;
+            margin-top: 8px;
+        }
+
+        /* NAVIGASI */
+        nav {
+            background-color: #d40000;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            display: block;
+            padding: 15px 22px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: #111;
+            color: #ffcc00;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 420px;
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.65),
+                    rgba(0, 0, 0, 0.55)
+                ),
+                url("noww.jpg") center 55% / cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h2 {
+            font-size: clamp(30px, 6vw, 52px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 span {
+            color: #ffcc00;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #eee;
+            margin-bottom: 28px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: #d40000;
+            color: white;
+            padding: 12px 26px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background: #ffcc00;
+            color: #111;
+            transform: translateY(-2px);
+        }
+
+        /* KONTEN */
+        .container {
+            max-width: 1150px;
+            width: 90%;
+            margin: 55px auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading .subtitle {
+            color: #d40000;
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(25px, 4vw, 35px);
+            margin: 8px 0;
+            color: #151515;
+        }
+
+        .section-heading p {
+            color: #666;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .red-line {
+            width: 65px;
+            height: 4px;
+            background: #d40000;
+            margin: 15px auto 0;
+            border-radius: 5px;
+        }
+
+        /* KARTU SEJARAH */
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .history-card {
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+            border-top: 4px solid #d40000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .history-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+        }
+
+        .history-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background: #d40000;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        .history-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #171717;
+        }
+
+        .technology {
+            display: inline-block;
+            background: #fff0f0;
+            color: #c40000;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+
+        .history-card p {
+            color: #555;
+            font-size: 15px;
+        }
+
+        /* BAGIAN PENUTUP */
+        .quote-section {
+            background: #171717;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            border-top: 5px solid #d40000;
+        }
+
+        .quote-section h2 {
+            color: #ffcc00;
+            font-size: clamp(23px, 4vw, 32px);
+            margin-bottom: 12px;
+        }
+
+        .quote-section p {
+            max-width: 700px;
+            margin: auto;
+            color: #ddd;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0c0c0c;
+            color: #bbb;
+            text-align: center;
+            padding: 22px 15px;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* RESPONSIVE TABLET DAN HP */
+        @media (max-width: 768px) {
+            nav ul {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            nav a {
+                text-align: center;
+                padding: 12px 5px;
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 350px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .container {
+                margin: 40px auto;
+            }
+
+            .history-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .history-card {
+                padding: 23px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            nav ul {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                min-height: 320px;
+            }
+
+            .history-card h3 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-text">SCUDERIA FERRARI</div>
+        <h1>Sejarah Ferrari</h1>
+        <p>Teknologi, desain, dan evolusi website dari masa ke masa</p>
+    </header>
+
+    <!-- NAVIGASI -->
+    <nav>
+        <ul>
+            <li>
+                <a href="Deskripsi.html">DESKRIPSI</a>
+            </li>
+            <li>
+                <a href="Sejarah.html" class="active">SEJARAH</a>
+            </li>
+            <li>
+                <a href="Kategori.html">KATEGORI</a>
+            </li>
+            <li>
+                <a href="Merchandise & Toko.html">MERCHANDISE</a>
+            </li>
+            <li>
+                <a href="Gambar.html">GAMBAR</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Sejarah <span>Ferrari</span></h2>
+
+            <p>
+                Mengenal perjalanan Ferrari dari awal berdiri
+                hingga menjadi salah satu merek mobil sport
+                mewah paling terkenal di dunia.
+            </p>
+
+            <a href="#sejarah" class="hero-button">
+                Jelajahi Sejarah
+            </a>
+        </div>
+    </section>
+
+    <!-- SEJARAH FERRARI -->
+    <main class="container" id="sejarah">
+
+        <div class="section-heading">
+            <div class="subtitle">Perjalanan Legendaris</div>
+
+            <h2>Sejarah Perusahaan Ferrari</h2>
+
+            <p>
+                Dari kecintaan terhadap dunia balap hingga
+                menjadi simbol kecepatan, kemewahan, dan
+                inovasi dalam industri otomotif dunia.
+            </p>
+
+            <div class="red-line"></div>
+        </div>
+
+        <div class="history-grid">
+
+            <!-- SEJARAH 1 -->
+            <article class="history-card">
+                <div class="history-number">01</div>
+
+                <h3>Awal Berdirinya Ferrari</h3>
+
+                <div class="technology">
+                    Tahun 1939
+                </div>
+
+                <p>
+                    Ferrari berawal dari Enzo Ferrari, seorang
+                    tokoh otomotif asal Italia yang memiliki
+                    kecintaan besar terhadap dunia balap.
+                    Pada tahun 1939, ia mendirikan Auto Avio
+                    Costruzioni setelah meninggalkan Alfa Romeo.
+                    Perusahaan ini menjadi awal perjalanan
+                    menuju lahirnya merek Ferrari yang dikenal
+                    hingga sekarang.
+                </p>
+            </article>
+
+            <!-- SEJARAH 2 -->
+            <article class="history-card">
+                <div class="history-number">02</div>
+
+                <h3>Mobil Ferrari Pertama</h3>
+
+                <div class="technology">
+                    Tahun 1947
+                </div>
+
+                <p>
+                    Setelah Perang Dunia II, Ferrari mulai
+                    mengembangkan mobil dengan mereknya sendiri.
+                    Ferrari 125 S diperkenalkan pada tahun 1947
+                    dan menjadi mobil pertama yang menggunakan
+                    nama Ferrari. Mobil ini dilengkapi mesin
+                    V12 rancangan Gioacchino Colombo dan
+                    menandai dimulainya perjalanan Ferrari
+                    sebagai produsen mobil sport.
+                </p>
+            </article>
+
+            <!-- SEJARAH 3 -->
+            <article class="history-card">
+                <div class="history-number">03</div>
+
+                <h3>Kesuksesan di Dunia Balap</h3>
+
+                <div class="technology">
+                    Formula 1
+                </div>
+
+                <p>
+                    Ferrari memiliki hubungan yang sangat erat
+                    dengan dunia balap. Tim Scuderia Ferrari
+                    mengikuti Kejuaraan Dunia Formula 1 sejak
+                    musim pertama pada tahun 1950. Berkat
+                    berbagai kemenangan dan prestasinya,
+                    Ferrari menjadi salah satu tim paling
+                    bersejarah dalam olahraga balap mobil.
+                    Pengalaman balap juga membantu mendorong
+                    pengembangan teknologi kendaraan Ferrari.
+                </p>
+            </article>
+
+            <!-- SEJARAH 4 -->
+            <article class="history-card">
+                <div class="history-number">04</div>
+
+                <h3>Ferrari Menjadi Ikon Otomotif</h3>
+
+                <div class="technology">
+                    Tahun 1950–1980-an
+                </div>
+
+                <p>
+                    Pada dekade-dekade berikutnya, Ferrari
+                    semakin dikenal melalui mobil sport
+                    berperforma tinggi dan desain khas Italia.
+                    Model-model legendarisnya menarik perhatian
+                    penggemar otomotif di berbagai negara.
+                    Logo kuda jingkrak atau Prancing Horse
+                    juga berkembang menjadi salah satu simbol
+                    yang paling mudah dikenali di dunia otomotif.
+                </p>
+            </article>
+
+            <!-- SEJARAH 5 -->
+            <article class="history-card">
+                <div class="history-number">05</div>
+
+                <h3>Perkembangan Teknologi Modern</h3>
+
+                <div class="technology">
+                    Tahun 1990–2010-an
+                </div>
+
+                <p>
+                    Ferrari terus mengembangkan teknologi mesin,
+                    aerodinamika, material ringan, dan sistem
+                    elektronik kendaraan. Berbagai model baru
+                    dirancang untuk memberikan performa tinggi
+                    sekaligus kenyamanan. Ferrari juga mulai
+                    menerapkan teknologi hybrid pada mobil
+                    produksinya, termasuk LaFerrari yang
+                    diperkenalkan pada tahun 2013.
+                </p>
+            </article>
+
+            <!-- SEJARAH 6 -->
+            <article class="history-card">
+                <div class="history-number">06</div>
+
+                <h3>Ferrari di Era Sekarang</h3>
+
+                <div class="technology">
+                    Tahun 2020-an
+                </div>
+
+                <p>
+                    Saat ini, Ferrari terus mengembangkan
+                    mobil sport mewah dengan teknologi modern,
+                    termasuk sistem hybrid dan kendaraan
+                    bertenaga listrik. Ferrari juga memperluas
+                    inovasi dalam desain, keselamatan, dan
+                    efisiensi kendaraan. Meskipun teknologi
+                    terus berkembang, perusahaan ini tetap
+                    mempertahankan identitasnya melalui
+                    performa, desain khas Italia, dan warisan
+                    panjang di dunia balap.
+                </p>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- PENUTUP -->
+    <section class="quote-section">
+        <h2>Passion. Performance. Innovation.</h2>
+
+        <p>
+            Dari lintasan balap hingga jalan raya, Ferrari
+            terus membawa semangat Enzo Ferrari dalam
+            menciptakan mobil yang menggabungkan kecepatan,
+            teknologi, dan keindahan desain Italia.
+        </p>
+    </section>
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            NAMA: <strong>ANDINI LAORA RENSYAH</strong>
+            &nbsp; | &nbsp;
+            NPM: <strong>2657201013</strong>
+        </p>
+
+        <p>&copy; 2026 Website Sejarah Ferrari</p>
+    </footer>
+
+</body>
+</html>

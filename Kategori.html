@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kategori Mobil Ferrari</title>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f4f4;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        /* HEADER */
+        header {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 5px solid #dc0000;
+        }
+
+        .logo-text {
+            color: #ffcc00;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            margin-bottom: 5px;
+        }
+
+        header h1 {
+            font-size: clamp(28px, 5vw, 45px);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #ccc;
+            margin-top: 8px;
+        }
+
+        /* NAVIGASI */
+        nav {
+            background: #d40000;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            display: block;
+            padding: 15px 22px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #111;
+            color: #ffcc00;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 420px;
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.65),
+                    rgba(0, 0, 0, 0.55)
+                ),
+                url("noww.jpg") center 55% / cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h2 {
+            font-size: clamp(30px, 6vw, 52px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 span {
+            color: #ffcc00;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #eee;
+            margin-bottom: 28px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: #d40000;
+            color: white;
+            padding: 12px 26px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background: #ffcc00;
+            color: #111;
+            transform: translateY(-2px);
+        }
+
+        /* KONTEN */
+        .container {
+            max-width: 1150px;
+            width: 90%;
+            margin: 55px auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .subtitle {
+            color: #d40000;
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(25px, 4vw, 35px);
+            margin: 8px 0;
+            color: #151515;
+        }
+
+        .section-heading p {
+            color: #666;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .red-line {
+            width: 65px;
+            height: 4px;
+            background: #d40000;
+            margin: 15px auto 0;
+            border-radius: 5px;
+        }
+
+        /* KARTU KATEGORI */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+            border-top: 5px solid #d40000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+        }
+
+        .category-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: #d40000;
+            color: white;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .category-card h3 {
+            font-size: 23px;
+            color: #171717;
+            margin-bottom: 12px;
+        }
+
+        .category-label {
+            display: inline-block;
+            background: #fff0f0;
+            color: #c40000;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .category-card p {
+            color: #555;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        .category-card ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .category-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .category-card li:last-child {
+            border-bottom: none;
+        }
+
+        .category-card li::before {
+            content: "◆";
+            color: #d40000;
+            font-size: 11px;
+            margin-right: 10px;
+        }
+
+        /* PENUTUP */
+        .quote-section {
+            background: #171717;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            border-top: 5px solid #d40000;
+        }
+
+        .quote-section h2 {
+            color: #ffcc00;
+            font-size: clamp(23px, 4vw, 32px);
+            margin-bottom: 12px;
+        }
+
+        .quote-section p {
+            max-width: 700px;
+            margin: auto;
+            color: #ddd;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0c0c0c;
+            color: #bbb;
+            text-align: center;
+            padding: 22px 15px;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* RESPONSIF */
+        @media (max-width: 900px) {
+            .category-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            nav a {
+                text-align: center;
+                padding: 12px 5px;
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 350px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .container {
+                margin: 40px auto;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .category-card {
+                padding: 23px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            nav ul {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                min-height: 320px;
+            }
+
+            .category-card h3 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-text">SCUDERIA FERRARI</div>
+        <h1>Kategori Ferrari</h1>
+        <p>Mengenal berbagai jenis mobil sport Ferrari</p>
+    </header>
+
+    <!-- NAVIGASI -->
+    <nav>
+        <ul>
+            <li>
+                <a href="Deskripsi.html">DESKRIPSI</a>
+            </li>
+
+            <li>
+                <a href="Sejarah.html">SEJARAH</a>
+            </li>
+
+            <li>
+                <a href="Kategori.html" class="active">KATEGORI</a>
+            </li>
+
+            <li>
+                <a href="Merchandise & Toko.html">MERCHANDISE</a>
+            </li>
+
+            <li>
+                <a href="Gambar.html">GAMBAR</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Jenis Mobil <span>Ferrari</span></h2>
+
+            <p>
+                Dari supercar berperforma tinggi hingga
+                mobil khusus lintasan balap, Ferrari
+                menghadirkan berbagai kendaraan dengan
+                karakter dan teknologi yang istimewa.
+            </p>
+
+            <a href="#kategori" class="hero-button">
+                Lihat Kategori
+            </a>
+        </div>
+    </section>
+
+    <!-- KATEGORI -->
+    <main class="container" id="kategori">
+
+        <div class="section-heading">
+            <div class="subtitle">Jelajahi Koleksi</div>
+
+            <h2>Kategori Mobil Ferrari</h2>
+
+            <p>
+                Ferrari memiliki berbagai model yang dirancang
+                untuk kebutuhan berkendara, performa tinggi,
+                dan pengalaman balap di lintasan.
+            </p>
+
+            <div class="red-line"></div>
+        </div>
+
+        <div class="category-grid">
+
+            <!-- KATEGORI 1 -->
+            <article class="category-card">
+                <div class="category-number">01</div>
+
+                <h3>Supercar</h3>
+
+                <div class="category-label">
+                    PERFORMA TINGGI
+                </div>
+
+                <p>
+                    Supercar Ferrari menggabungkan performa
+                    tinggi, desain aerodinamis, teknologi
+                    canggih, dan kenyamanan untuk pengalaman
+                    berkendara yang istimewa.
+                </p>
+
+                <ul>
+                    <li>Ferrari F8 Tributo</li>
+                    <li>Ferrari Roma</li>
+                    <li>Ferrari 296 GTB</li>
+                </ul>
+            </article>
+
+            <!-- KATEGORI 2 -->
+            <article class="category-card">
+                <div class="category-number">02</div>
+
+                <h3>Hypercar</h3>
+
+                <div class="category-label">
+                    TEKNOLOGI EKSTREM
+                </div>
+
+                <p>
+                    Hypercar merupakan kendaraan berperforma
+                    sangat tinggi yang menggabungkan teknologi
+                    mutakhir, tenaga besar, desain eksklusif,
+                    dan inovasi yang terinspirasi dunia balap.
+                </p>
+
+                <ul>
+                    <li>Ferrari LaFerrari</li>
+                    <li>Ferrari SF90 Stradale</li>
+                    <li>Ferrari Daytona SP3</li>
+                </ul>
+            </article>
+
+            <!-- KATEGORI 3 -->
+            <article class="category-card">
+                <div class="category-number">03</div>
+
+                <h3>Track Only</h3>
+
+                <div class="category-label">
+                    KHUSUS LINTASAN
+                </div>
+
+                <p>
+                    Mobil track-only dirancang terutama
+                    untuk penggunaan di sirkuit. Kendaraan
+                    ini berfokus pada pengendalian, aerodinamika,
+                    dan performa saat melaju di lintasan balap.
+                </p>
+
+                <ul>
+                    <li>Ferrari FXX-K Evo</li>
+                    <li>Ferrari 599XX</li>
+                    <li>Ferrari 499P Modificata</li>
+                </ul>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- PENUTUP -->
+    <section class="quote-section">
+        <h2>Passion. Performance. Innovation.</h2>
+
+        <p>
+            Setiap kategori Ferrari mencerminkan semangat
+            inovasi, keunggulan teknik, dan warisan panjang
+            Ferrari dalam dunia otomotif.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            NAMA: <strong>ANDINI LAORA RENSYAH</strong>
+            &nbsp; | &nbsp;
+            NPM: <strong>2657201013</strong>
+        </p>
+
+        <p>&copy; 2026 Website Kategori Ferrari</p>
+    </footer>
+
+</body>
+</html>

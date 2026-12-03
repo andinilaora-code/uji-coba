@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Deskripsi Mobil Ferrari</title>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f4f4;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        /* HEADER */
+        header {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 5px solid #d40000;
+        }
+
+        .logo-text {
+            color: #ffcc00;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            margin-bottom: 5px;
+        }
+
+        header h1 {
+            font-size: clamp(28px, 5vw, 45px);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #ccc;
+            margin-top: 8px;
+        }
+
+        /* NAVIGASI */
+        nav {
+            background: #d40000;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            display: block;
+            padding: 15px 22px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #111;
+            color: #ffcc00;
+        }
+
+        /* GAMBAR UTAMA */
+        .hero {
+            min-height: 420px;
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.65),
+                    rgba(0, 0, 0, 0.55)
+                ),
+                url("noww.jpg") center 55% / cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h2 {
+            font-size: clamp(30px, 6vw, 52px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 span {
+            color: #ffcc00;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #eee;
+            margin-bottom: 28px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: #d40000;
+            color: white;
+            padding: 12px 26px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background: #ffcc00;
+            color: #111;
+        }
+
+        /* KONTEN UTAMA */
+        .container {
+            max-width: 1150px;
+            width: 90%;
+            margin: 55px auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .subtitle {
+            color: #d40000;
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(25px, 4vw, 35px);
+            color: #151515;
+            margin: 8px 0;
+        }
+
+        .section-heading p {
+            color: #666;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .red-line {
+            width: 65px;
+            height: 4px;
+            background: #d40000;
+            margin: 15px auto 0;
+            border-radius: 5px;
+        }
+
+        /* KARTU DESKRIPSI */
+        .description-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .description-card {
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+            border-top: 4px solid #d40000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .description-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background: #d40000;
+            color: white;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .description-card h3 {
+            font-size: 20px;
+            color: #171717;
+            margin-bottom: 12px;
+        }
+
+        .description-card p {
+            font-size: 15px;
+            color: #555;
+            text-align: justify;
+        }
+
+        /* BAGIAN PENUTUP */
+        .quote-section {
+            background: #171717;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            border-top: 5px solid #d40000;
+        }
+
+        .quote-section h2 {
+            color: #ffcc00;
+            font-size: clamp(23px, 4vw, 32px);
+            margin-bottom: 12px;
+        }
+
+        .quote-section p {
+            max-width: 700px;
+            margin: auto;
+            color: #ddd;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0c0c0c;
+            color: #bbb;
+            text-align: center;
+            padding: 22px 15px;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* RESPONSIF TABLET DAN HP */
+        @media (max-width: 768px) {
+            nav ul {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            nav a {
+                text-align: center;
+                padding: 12px 5px;
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 350px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .container {
+                margin: 40px auto;
+            }
+
+            .description-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .description-card {
+                padding: 23px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            nav ul {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                min-height: 320px;
+            }
+
+            .description-card h3 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-text">SCUDERIA FERRARI</div>
+
+        <h1>Mobil Ferrari</h1>
+
+        <p>Kecepatan, kemewahan, dan inovasi otomotif Italia</p>
+    </header>
+
+    <!-- NAVIGASI -->
+    <nav>
+        <ul>
+            <li>
+                <a href="Deskripsi.html" class="active">
+                    DESKRIPSI
+                </a>
+            </li>
+
+            <li>
+                <a href="Sejarah.html">
+                    SEJARAH
+                </a>
+            </li>
+
+            <li>
+                <a href="Kategori.html">
+                    KATEGORI
+                </a>
+            </li>
+
+            <li>
+                <a href="Merchandise & Toko.html">
+                    MERCHANDISE
+                </a>
+            </li>
+
+            <li>
+                <a href="Gambar.html">
+                    GAMBAR
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <h2>Mengenal Mobil <span>Ferrari</span></h2>
+
+            <p>
+                Ikon otomotif Italia yang memadukan desain
+                elegan, teknologi canggih, dan performa luar biasa
+                dalam setiap perjalanan.
+            </p>
+
+            <a href="#deskripsi" class="hero-button">
+                Lihat Deskripsi
+            </a>
+
+        </div>
+    </section>
+
+    <!-- DESKRIPSI MOBIL -->
+    <main class="container" id="deskripsi">
+
+        <div class="section-heading">
+            <div class="subtitle">Tentang Ferrari</div>
+
+            <h2>Keistimewaan Mobil Ferrari</h2>
+
+            <p>
+                Ferrari dikenal sebagai produsen mobil sport
+                mewah yang mengutamakan performa, desain,
+                teknologi, dan pengalaman berkendara.
+            </p>
+
+            <div class="red-line"></div>
+        </div>
+
+        <div class="description-grid">
+
+            <!-- DESKRIPSI 1 -->
+            <article class="description-card">
+
+                <div class="card-number">01</div>
+
+                <h3>Hubungan dengan Dunia Balap</h3>
+
+                <p>
+                    Ferrari memiliki hubungan yang sangat erat
+                    dengan dunia balap, terutama Formula 1.
+                    Tim Scuderia Ferrari merupakan salah satu
+                    tim paling bersejarah dan terkenal dalam
+                    kompetisi tersebut. Pengalaman serta teknologi
+                    yang dikembangkan melalui dunia balap turut
+                    memengaruhi pengembangan mobil produksinya.
+                    Hal ini membuat Ferrari memiliki reputasi
+                    dalam bidang teknik otomotif, pengendalian
+                    kendaraan, dan pengembangan mesin berperforma
+                    tinggi.
+                </p>
+
+            </article>
+
+            <!-- DESKRIPSI 2 -->
+            <article class="description-card">
+
+                <div class="card-number">02</div>
+
+                <h3>Desain Sporty dan Aerodinamis</h3>
+
+                <p>
+                    Salah satu hal yang membuat Ferrari mudah
+                    dikenali adalah desain bodinya yang sporty
+                    dan aerodinamis. Bentuk mobil dirancang
+                    dengan memperhatikan lekukan bodi agar
+                    terlihat menarik sekaligus membantu aliran
+                    udara. Bagian depannya memiliki tampilan
+                    tajam dan agresif, sedangkan bagian belakang
+                    menampilkan gaya khas mobil sport modern.
+                    Warna merah menjadi salah satu warna yang
+                    paling identik dengan Ferrari, meskipun
+                    tersedia pula pilihan warna lainnya.
+                </p>
+
+            </article>
+
+            <!-- DESKRIPSI 3 -->
+            <article class="description-card">
+
+                <div class="card-number">03</div>
+
+                <h3>Mesin dan Performa</h3>
+
+                <p>
+                    Ferrari terkenal karena mampu menghasilkan
+                    tenaga besar dan akselerasi yang cepat.
+                    Beberapa model menggunakan mesin V8 atau V12,
+                    sedangkan model lainnya memanfaatkan teknologi
+                    hybrid untuk meningkatkan performa dan
+                    efisiensi energi. Suara mesin Ferrari juga
+                    menjadi daya tarik tersendiri bagi penggemar
+                    otomotif. Setiap mobil dirancang untuk
+                    memberikan pengalaman berkendara yang
+                    responsif dan stabil sesuai dengan
+                    karakteristik modelnya.
+                </p>
+
+            </article>
+
+            <!-- DESKRIPSI 4 -->
+            <article class="description-card">
+
+                <div class="card-number">04</div>
+
+                <h3>Interior Mewah dan Modern</h3>
+
+                <p>
+                    Interior Ferrari dirancang dengan detail
+                    yang memadukan kemewahan, kenyamanan, dan
+                    teknologi modern. Kursi dirancang untuk
+                    menopang tubuh pengemudi, sementara kemudi
+                    dan berbagai tombol kontrol dibuat agar
+                    mudah dijangkau. Fitur yang tersedia dapat
+                    mencakup layar digital, sistem hiburan,
+                    fitur keselamatan, serta material premium
+                    seperti kulit dan serat karbon, bergantung
+                    pada model serta spesifikasinya.
+                </p>
+
+            </article>
+
+        </div>
+    </main>
+
+    <!-- PENUTUP -->
+    <section class="quote-section">
+
+        <h2>Passion. Performance. Innovation.</h2>
+
+        <p>
+            Ferrari menghadirkan perpaduan antara seni desain,
+            kecanggihan teknologi, dan semangat balap yang
+            menjadikannya salah satu ikon dunia otomotif.
+        </p>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            NAMA: <strong>ANDINI LAORA RENSYAH</strong>
+            &nbsp; | &nbsp;
+            NPM: <strong>2657201013</strong>
+        </p>
+
+        <p>&copy; 2026 Website Deskripsi Ferrari</p>
+
+    </footer>
+
+</body>
+</html>
